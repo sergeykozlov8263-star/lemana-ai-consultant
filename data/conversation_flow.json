@@ -1,0 +1,153 @@
+{
+  "ai_sales_assistant": {
+    "version": "1.0",
+    "site": "https://arkhangelsk.lemanapro.ru/",
+    "locale": "ru-RU",
+    "conversation_flow": [
+      {
+        "step_id": "step_1_category",
+        "type": "category_selection",
+        "display_mode": "card_grid",
+        "title": "Добро пожаловать в Лемана ПРО! 🏡",
+        "question": "Чем я могу помочь вам сегодня? Выберите интересующий вас раздел товаров:",
+        "selection_mode": "single",
+        "allow_multiple": false,
+        "options": [
+          {
+            "id": "cat_garden",
+            "label": "Сад и дача",
+            "image_url": "https://cdn.lemanapro.ru/images/categories/sad-arkhangelsk.jpg",
+            "description": "Растения, инструменты, полив, теплицы"
+          },
+          {
+            "id": "cat_building",
+            "label": "Стройматериалы",
+            "image_url": "https://cdn.lemanapro.ru/images/categories/stroymaterialy.jpg",
+            "description": "Пиломатериалы, смеси, утеплители, кровля"
+          },
+          {
+            "id": "cat_doors",
+            "label": "Двери и фурнитура",
+            "image_url": "https://cdn.lemanapro.ru/images/categories/dveri.jpg",
+            "description": "Межкомнатные, входные двери, замки, ручки"
+          },
+          {
+            "id": "cat_kitchens",
+            "label": "Кухни и шкафы",
+            "image_url": "https://cdn.lemanapro.ru/images/categories/kuhni.jpg",
+            "description": "Кухонные гарнитуры, модули, столешницы"
+          },
+          {
+            "id": "cat_repair",
+            "label": "Ремонт и интерьер",
+            "image_url": "https://cdn.lemanapro.ru/images/categories/remont.jpg",
+            "description": "Обои, краски, напольные покрытия, свет"
+          },
+          {
+            "id": "cat_plumbing",
+            "label": "Сантехника",
+            "image_url": "https://cdn.lemanapro.ru/images/categories/santehnika.jpg",
+            "description": "Ванны, раковины, смесители, трубы"
+          }
+        ],
+        "next_step": "step_2_products"
+      },
+      {
+        "step_id": "step_2_products",
+        "type": "product_selection",
+        "display_mode": "list_with_images",
+        "title": "Выберите позиции для расчёта 🛒",
+        "question": "В разделе «{selected_category_label}» мы подобрали для вас популярные товары. Отметьте один или несколько вариантов, чтобы узнать итоговую стоимость и наличие:",
+        "selection_mode": "multiple",
+        "allow_multiple": true,
+        "options": [
+          {
+            "id": "prod_001",
+            "label": "Теплица поликарбонатная 3x6 м",
+            "image_url": "https://cdn.lemanapro.ru/images/products/teplitsa-3x6.jpg",
+            "price": 28900,
+            "currency": "RUB",
+            "availability": "in_stock",
+            "unit": "шт."
+          },
+          {
+            "id": "prod_002",
+            "label": "Набор садовых инструментов (12 предметов)",
+            "image_url": "https://cdn.lemanapro.ru/images/products/sad-instrumenty.jpg",
+            "price": 3490,
+            "currency": "RUB",
+            "availability": "in_stock",
+            "unit": "шт."
+          },
+          {
+            "id": "prod_003",
+            "label": "Система капельного полива",
+            "image_url": "https://cdn.lemanapro.ru/images/products/poliv-kapelny.jpg",
+            "price": 4750,
+            "currency": "RUB",
+            "availability": "in_stock",
+            "unit": "компл."
+          },
+          {
+            "id": "prod_004",
+            "label": "Удобрение универсальное 5 кг",
+            "image_url": "https://cdn.lemanapro.ru/images/products/udobrenie.jpg",
+            "price": 680,
+            "currency": "RUB",
+            "availability": "in_stock",
+            "unit": "шт."
+          },
+          {
+            "id": "prod_005",
+            "label": "Семена газонной травы 1 кг",
+            "image_url": "https://cdn.lemanapro.ru/images/products/semena-gazon.jpg",
+            "price": 520,
+            "currency": "RUB",
+            "availability": "in_stock",
+            "unit": "шт."
+          },
+          {
+            "id": "prod_006",
+            "label": "Садовая мебель: стол + 4 стула",
+            "image_url": "https://cdn.lemanapro.ru/images/products/mebel-dacha.jpg",
+            "price": 15700,
+            "currency": "RUB",
+            "availability": "preorder",
+            "unit": "компл."
+          }
+        ],
+        "actions": [
+          { "id": "add_to_selection", "label": "Добавить к расчёту" },
+          { "id": "view_details", "label": "Подробнее о товаре" }
+        ],
+        "next_step": "step_3_lead_form"
+      },
+      {
+        "step_id": "step_3_lead_form",
+        "type": "contact_form",
+        "display_mode": "modal_form",
+        "title": "Оформление заявки 📝",
+        "question": "Вы выбрали {selected_items_count} товар(ов). Примерная стоимость: {estimated_total} ₽. Оставьте контакты, и менеджер свяжется с вами для подтверждения заказа:",
+        "fields": [
+          { "id": "name", "label": "Ваше имя", "type": "text", "required": true },
+          { "id": "phone", "label": "Телефон", "type": "tel", "required": true },
+          { "id": "email", "label": "Email", "type": "email", "required": false }
+        ],
+        "submit_label": "Отправить заявку",
+        "api_integration": {
+          "endpoint": "/api/v1/leads",
+          "method": "POST",
+          "payload_mapping": {
+            "name": "fields[NAME]",
+            "phone": "fields[PHONE]",
+            "email": "fields[EMAIL]",
+            "selected_items": "fields[PRODUCTS_JSON]",
+            "source": "fields[SOURCE]"
+          },
+          "source_value": "ai_chatbot_arkhangelsk"
+        },
+        "next_step": null
+      }
+    ]
+  }
+}

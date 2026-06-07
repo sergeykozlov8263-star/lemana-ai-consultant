@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-консультант Лемана ПРО — Архангельск</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="chat-container">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="ai-avatar-small">🤖</div>
+        <div class="header-info">
+          <h1>Лемана ПРО</h1>
+          <span class="header-status" id="statusIndicator">
+            <span class="status-dot"></span>
+            Онлайн — Архангельск
+          </span>
+        </div>
+      </div>
+      <button class="header-btn" id="resetBtn" title="Начать заново">🔄</button>
+    </div>
+
+    <!-- Messages area -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Messages will be inserted here -->
+    </div>
+
+    <!-- UI Elements overlay (category cards, product cards, lead form) -->
+    <div class="ui-elements-container" id="uiElements"></div>
+
+    <!-- Typing indicator -->
+    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+      <div class="ai-avatar-tiny">🤖</div>
+      <div class="typing-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="typing-text">AI печатает...</span>
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="messageInput"
+          placeholder="Напишите ваш вопрос..."
+          rows="1"
+          maxlength="1000"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" title="Отправить">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lead form modal -->
+  <div class="modal-overlay" id="leadFormModal" style="display: none;">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2 id="modalTitle">Оформление заявки 📝</h2>
+      <p id="modalDescription"></p>
+      <form id="leadForm">
+        <div class="form-group">
+          <label for="leadName">Ваше имя *</label>
+          <input type="text" id="leadName" name="name" required placeholder="Иван Иванов">
+        </div>
+        <div class="form-group">
+          <label for="leadPhone">Телефон *</label>
+          <input type="tel" id="leadPhone" name="phone" required placeholder="+7 (999) 123-45-67">
+        </div>
+        <div class="form-group">
+          <label for="leadEmail">Email</label>
+          <input type="email" id="leadEmail" name="email" placeholder="example@mail.ru">
+        </div>
+        <button type="submit" class="submit-btn">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/chat.js"></script>
+</body>
+</html>
